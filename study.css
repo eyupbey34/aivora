@@ -1,0 +1,31 @@
+.study-dialog {
+  width: min(32rem, calc(100vw - 24px));
+  max-height: min(86dvh, 48rem);
+  overflow-y: auto;
+  padding: clamp(18px, 4vw, 32px);
+}
+.study-dialog h2 { margin: 0 36px 16px 0; font-size: 1.45rem; }
+.study-dialog label { display: block; margin: 12px 0 6px; }
+.study-dialog input, .study-dialog textarea {
+  display: block; width: 100%; color: var(--text); background: var(--input);
+  border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 16px;
+}
+.study-dialog textarea { resize: vertical; }
+.study-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+.study-actions button { width: auto; margin: 0; padding: 9px 12px; min-height: 44px; }
+.study-list { display: grid; gap: 6px; }
+.study-list button {
+  width: 100%; padding: 12px; min-height: 44px; color: var(--text); text-align: left;
+  border-radius: 10px; border: 1px solid var(--line); background: var(--input); overflow-wrap: anywhere;
+}
+.study-list button:hover, .card-from-reply:hover { background: var(--hover); }
+.study-list small { display: block; color: var(--muted); margin-bottom: 4px; }
+#reviewAnswer, #reviewQuestion { white-space: pre-wrap; overflow-wrap: anywhere; }
+#reviewAnswer { border-inline-start: 3px solid var(--accent); padding-inline-start: 12px; color: var(--text); }
+.card-from-reply { font-size: 12px; color: var(--muted); border-radius: 7px; padding: 7px 8px; }
+.message.search-hit { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 12px; }
+#studyStatus:empty, #findCount:empty { display: none; }
+@media (max-width: 480px) {
+  .header-right:has(#findMessage:not([hidden])) { gap: 3px; }
+  .header-right:has(#findMessage:not([hidden])) .model { display: none; }
+}
